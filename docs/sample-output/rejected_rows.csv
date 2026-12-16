@@ -1,0 +1,13 @@
+﻿source_row,reject_codes,reject_details,Item Code,Description,Unit Price,Currency,MOQ,Effective Date
+10,MISSING_REQUIRED,product_name is empty,DA-1009,,9.99,USD,1,2027-01-01
+15,INVALID_NUMBER,"unit_price ""12.5O"" is not a number in the expected format (decimal separator '.', at most 4 decimals)",DA-1014,Tape measure 5 m,12.5O,USD,6,2027-01-01
+16,NON_POSITIVE_PRICE,"unit_price must be greater than 0, got -3.20",DA-1015,Spirit level 600 mm,-3.20,USD,2,2027-01-01
+19,NON_POSITIVE_PRICE,"unit_price must be greater than 0, got 0",DA-1017,Extension cord 10 m,0,USD,4,2027-01-01
+22,INVALID_CURRENCY,"currency ""US$"" is not one of [CAD, EUR, GBP, USD]",DA-1020,Storage bin small blue,2.10,US$,24,2027-01-01
+23,INVALID_DATE,"valid_from ""2027-02-30"" is not a real date in format yyyy-MM-dd",DA-1021,Storage bin medium blue,3.40,USD,12,2027-02-30
+24,INVALID_INTEGER,"min_order_qty ""ten"" is not a whole number",DA-1022,Storage bin large blue,5.20,USD,ten,2027-01-01
+25,COLUMN_COUNT,"row has 7 values but the header has 6 (unquoted ',' inside a value?)",DA-1023,Shelf bracket 200 mm," white",1.95,USD,20,2027-01-01
+26,MISSING_REQUIRED,sku is empty,,Shelf bracket 250 mm white,2.25,USD,20,2027-01-01
+27,INVALID_NUMBER;INVALID_CURRENCY,"unit_price ""abc"" is not a number in the expected format (decimal separator '.', at most 4 decimals) | currency ""XYZ"" is not one of [CAD, EUR, GBP, USD]",DA-1025,Paint roller 230 mm,abc,XYZ,6,2027-01-01
+28,DUPLICATE_SKU,"sku DA-1026 appears on rows 28, 33 (all rejected: which price is right?)",DA-1026,Paint brush 50 mm,3.30,USD,12,2027-01-01
+33,DUPLICATE_SKU,"sku DA-1026 appears on rows 28, 33 (all rejected: which price is right?)",DA-1026,Paint brush 50 mm,3.10,USD,12,2027-01-01

@@ -1,0 +1,43 @@
+==================================================================
+ SUPPLIER PRICE IMPORT - VALIDATION REPORT
+ Demo project. All suppliers and data are fictional.
+==================================================================
+ Run ID       : 20261215-100135-d349
+ Input file   : samples\supplier_a_prices_week1.csv (2317 bytes)
+ SHA-256      : d385fd52debefb0028e8b310e3bfdefe8ef5a75013edc0adf1fb9260e15e3560
+ Profile      : demo-supplier-a  (supplier DEMO-A)
+ Database     : jdbc:h2:file:./data/prices
+ Started      : 2026-12-15 10:01:35
+ Duration     : 0.50 s
+------------------------------------------------------------------
+ ROW COUNTS
+  Rows read from file (below header)                   40
+    Blank rows (skipped)                                1
+    Rejected rows                                      12
+    Valid rows                                         27
+      inserted (new SKU)                               27
+      updated (values changed)                          0
+      unchanged (already up to date)                    0
+------------------------------------------------------------------
+ RECONCILIATION
+  [PASS] rows read = valid + rejected + blank         40 = 27 + 12 + 1
+  [PASS] valid = inserted + updated + unchanged       27 = 27 + 0 + 0
+  [PASS] DB row count change = inserted               27 = 27 - 0
+  [PASS] DB read-back: loaded rows equal file values  27
+  [PASS] control total: sum(unit_price) file = DB     1495.70
+------------------------------------------------------------------
+ REJECTED ROWS BY REASON
+  COLUMN_COUNT                            1
+  DUPLICATE_SKU                           2
+  INVALID_CURRENCY                        2
+  INVALID_DATE                            1
+  INVALID_INTEGER                         1
+  INVALID_NUMBER                          2
+  MISSING_REQUIRED                        2
+  NON_POSITIVE_PRICE                      2
+  (a row with several problems is counted under each reason)
+------------------------------------------------------------------
+ RESULT       : SUCCESS_WITH_REJECTS  (changes committed)
+ Message      : 12 row(s) rejected, see rejected_rows.csv
+ Rejected rows: output\runs\20261215-100135-d349\rejected_rows.csv
+==================================================================
