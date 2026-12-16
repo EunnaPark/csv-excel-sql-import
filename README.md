@@ -30,7 +30,10 @@ After loading, the tool checks that the database matches the file. Every check p
 | **Rejected rows file** (CSV, opens in Excel) | The original row, untouched, with its row number and a plain-English reason, ready to send back to whoever made the file |
 | **Run history** | Which file (SHA-256), when, which counts, which outcome |
 
-Real output of a demo run: [report.txt](docs/sample-output/report.txt), [report.json](docs/sample-output/report.json),
+**[Sample import report (PDF, 2 pages)](docs/sample-import-report.pdf)**: the 144,048-row run above as a
+readable report, with the checks and the rejected rows.
+
+Real output of a smaller demo run: [report.txt](docs/sample-output/report.txt), [report.json](docs/sample-output/report.json),
 [rejected_rows.csv](docs/sample-output/rejected_rows.csv). The input files are in [`samples/`](samples/).
 
 ## Checks before anything is written
